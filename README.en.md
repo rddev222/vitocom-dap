@@ -238,6 +238,10 @@ pip install pytest pytest-asyncio pytest-homeassistant-custom-component
 pytest -q                          # all 35 tests, including 3 HA tests and 4 docs tests
 ```
 
+A ready GitHub Actions workflow is provided in `tools/ci/tests.yml` — copy it to
+`.github/workflows/tests.yml` to enable CI (pushing files under `.github`
+requires the `workflow` scope on the token).
+
 ---
 
 ## Keywords

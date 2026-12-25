@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Protocol, client and docs tests (stdlib only)
+        run: |
+          python3 tests/test_protocol.py
+          python3 tests/test_client.py
+          python3 tests/test_docs.py
+  hass:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: pip install pytest pytest-asyncio pytest-homeassistant-custom-component
+      - name: Home Assistant integration tests
+        run: pytest -q tests/test_integration.py
