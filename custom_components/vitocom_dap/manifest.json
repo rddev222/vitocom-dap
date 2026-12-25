@@ -1,0 +1,14 @@
+{
+  "domain": "vitocom_dap",
+  "name": "Vitocom DAP (Viessmann VScotHO1)",
+  "codeowners": [
+    "@vitocom-dap"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/vitocom-dap/vitocom-dap",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/vitocom-dap/vitocom-dap/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,323 @@
+title: Котёл
+views:
+  - title: Сводка
+    path: overview
+    icon: "mdi:home-thermometer"
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: tile
+            entity: sensor.viessmann_boiler_boiler_status
+            name: Статус котла
+          - type: tile
+            entity: binary_sensor.viessmann_boiler_boiler_fault
+            name: Авария котла
+          - type: tile
+            entity: sensor.viessmann_boiler_errors_in_history
+            name: Ошибок в истории
+          - type: tile
+            entity: sensor.viessmann_boiler_last_error_in_history
+            name: Последняя ошибка
+        title: Состояние
+      - type: grid
+        cards:
+          - type: tile
+            entity: sensor.viessmann_boiler_boiler_temperature
+            name: Температура котла
+          - type: tile
+            entity: sensor.viessmann_boiler_effective_boiler_setpoint
+            name: Заданная температура котла
+          - type: tile
+            entity: sensor.viessmann_boiler_flow_temperature_circuit_1
+            name: Подача — Контур 1
+          - type: tile
+            entity: sensor.viessmann_boiler_flow_temperature_circuit_2
+            name: Подача — Контур 2
+          - type: tile
+            entity: sensor.viessmann_boiler_dhw_temperature
+            name: Горячая вода
+          - type: tile
+            entity: sensor.viessmann_boiler_outdoor_temperature
+            name: Улица
+          - type: tile
+            entity: sensor.viessmann_boiler_flue_gas_temperature
+            name: Дымовые газы
+          - type: tile
+            entity: sensor.viessmann_boiler_room_temperature_circuit_2
+            name: Комната — Контур 2
+        title: Температуры
+      - type: grid
+        cards:
+          - type: tile
+            entity: sensor.viessmann_boiler_burner_flame
+            name: Пламя горелки
+          - type: tile
+            entity: sensor.viessmann_boiler_burner_modulation
+            name: Мощность горелки
+          - type: tile
+            entity: sensor.viessmann_boiler_internal_boiler_pump
+            name: Внутренний насос котла
+          - type: tile
+            entity: sensor.viessmann_boiler_pump_circuit_1
+            name: Насос — Контур 1
+          - type: tile
+            entity: sensor.viessmann_boiler_pump_circuit_2
+            name: Насос — Контур 2
+          - type: tile
+            entity: sensor.viessmann_boiler_dhw_charging_status
+            name: Статус нагрева ГВС
+          - type: tile
+            entity: sensor.viessmann_boiler_three_way_valve
+            name: Трёхходовой клапан
+        title: Горелка и насосы
+      - type: grid
+        cards:
+          - type: "history-graph"
+            title: Температуры за 24 часа
+            hours_to_show: 24
+            entities:
+              - entity: sensor.viessmann_boiler_boiler_temperature
+              - entity: sensor.viessmann_boiler_flow_temperature_circuit_1
+              - entity: sensor.viessmann_boiler_flow_temperature_circuit_2
+              - entity: sensor.viessmann_boiler_dhw_temperature
+              - entity: sensor.viessmann_boiler_outdoor_temperature
+          - type: "history-graph"
+            title: Горелка и мощность за 24 часа
+            hours_to_show: 24
+            entities:
+              - entity: sensor.viessmann_boiler_burner_flame
+              - entity: sensor.viessmann_boiler_burner_modulation
+        title: Графики
+  - title: Управление
+    path: control
+    icon: "mdi:tune"
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: tile
+            entity: select.viessmann_boiler_operating_mode_circuit_1
+            name: Режим работы
+          - type: tile
+            entity: number.viessmann_boiler_setpoint_temperature_circuit_1
+            name: Желаемая темп.
+          - type: tile
+            entity: number.viessmann_boiler_reduced_temperature_circuit_1
+            name: Экономная темп.
+          - type: tile
+            entity: number.viessmann_boiler_party_temperature_circuit_1
+            name: Темп. вечеринки
+          - type: tile
+            entity: select.viessmann_boiler_economy_mode_circuit_1
+            name: Экономный режим
+          - type: tile
+            entity: select.viessmann_boiler_party_mode_circuit_1
+            name: Режим вечеринки
+          - type: tile
+            entity: number.viessmann_boiler_heating_curve_slope_circuit_1
+            name: Наклон кривой
+          - type: tile
+            entity: number.viessmann_boiler_heating_curve_shift_circuit_1
+            name: Смещение кривой
+          - type: tile
+            entity: date.viessmann_boiler_holiday_start_circuit_1
+            name: Начало отпуска
+          - type: tile
+            entity: date.viessmann_boiler_holiday_end_circuit_1
+            name: Конец отпуска
+        title: Контур 1
+      - type: grid
+        cards:
+          - type: tile
+            entity: select.viessmann_boiler_operating_mode_circuit_2
+            name: Режим работы
+          - type: tile
+            entity: number.viessmann_boiler_setpoint_temperature_circuit_2
+            name: Желаемая темп.
+          - type: tile
+            entity: number.viessmann_boiler_reduced_temperature_circuit_2
+            name: Экономная темп.
+          - type: tile
+            entity: number.viessmann_boiler_party_temperature_circuit_2
+            name: Темп. вечеринки
+          - type: tile
+            entity: select.viessmann_boiler_economy_mode_circuit_2
+            name: Экономный режим
+          - type: tile
+            entity: select.viessmann_boiler_party_mode_circuit_2
+            name: Режим вечеринки
+          - type: tile
+            entity: number.viessmann_boiler_heating_curve_slope_circuit_2
+            name: Наклон кривой
+          - type: tile
+            entity: number.viessmann_boiler_heating_curve_shift_circuit_2
+            name: Смещение кривой
+          - type: tile
+            entity: date.viessmann_boiler_holiday_start_circuit_2
+            name: Начало отпуска
+          - type: tile
+            entity: date.viessmann_boiler_holiday_end_circuit_2
+            name: Конец отпуска
+        title: Контур 2
+      - type: grid
+        cards:
+          - type: tile
+            entity: number.viessmann_boiler_dhw_setpoint
+            name: Желаемая темп. ГВС
+          - type: tile
+            entity: number.viessmann_boiler_max_boiler_temperature
+            name: Макс. температура котла
+        title: Горячая вода и котёл
+  - title: Все датчики
+    path: sensors
+    icon: "mdi:thermometer-lines"
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: entities
+            title: Температуры
+            entities:
+              - sensor.viessmann_boiler_boiler_temperature
+              - sensor.viessmann_boiler_effective_boiler_setpoint
+              - sensor.viessmann_boiler_flow_temperature_circuit_1
+              - sensor.viessmann_boiler_flow_temperature_circuit_2
+              - sensor.viessmann_boiler_flow_setpoint_circuit_1
+              - sensor.viessmann_boiler_flow_setpoint_circuit_2
+              - sensor.viessmann_boiler_dhw_temperature
+              - sensor.viessmann_boiler_effective_dhw_setpoint
+              - sensor.viessmann_boiler_outdoor_temperature
+              - sensor.viessmann_boiler_outdoor_temperature_mixed
+              - sensor.viessmann_boiler_flue_gas_temperature
+              - sensor.viessmann_boiler_room_temperature_circuit_2
+              - sensor.viessmann_boiler_room_sensor_circuit_1_not_connected
+              - sensor.viessmann_boiler_common_flow_sensor_not_connected
+              - sensor.viessmann_boiler_storage_tank_sensor_2_not_connected
+              - sensor.viessmann_boiler_hydraulic_separator_not_connected
+      - type: grid
+        cards:
+          - type: entities
+            title: "Горелка, насосы, клапаны"
+            entities:
+              - sensor.viessmann_boiler_burner_flame
+              - sensor.viessmann_boiler_burner_modulation
+              - sensor.viessmann_boiler_burner_lockout
+              - sensor.viessmann_boiler_burner_state_block
+              - sensor.viessmann_boiler_internal_boiler_pump
+              - sensor.viessmann_boiler_internal_pump_speed
+              - sensor.viessmann_boiler_pump_circuit_1
+              - sensor.viessmann_boiler_pump_circuit_2
+              - sensor.viessmann_boiler_pump_command_circuit_1
+              - sensor.viessmann_boiler_pump_command_circuit_2
+              - sensor.viessmann_boiler_dhw_charging_status
+              - sensor.viessmann_boiler_dhw_charging_pump
+              - sensor.viessmann_boiler_dhw_circulation_pump
+              - sensor.viessmann_boiler_three_way_valve
+              - sensor.viessmann_boiler_dhw_release_circuit_1
+              - sensor.viessmann_boiler_dhw_release_circuit_2
+      - type: grid
+        cards:
+          - type: entities
+            title: Режимы и состояние контуров
+            entities:
+              - sensor.viessmann_boiler_current_mode_circuit_1
+              - sensor.viessmann_boiler_current_mode_circuit_2
+              - select.viessmann_boiler_operating_mode_circuit_1
+              - select.viessmann_boiler_operating_mode_circuit_2
+              - select.viessmann_boiler_economy_mode_circuit_1
+              - select.viessmann_boiler_economy_mode_circuit_2
+              - select.viessmann_boiler_party_mode_circuit_1
+              - select.viessmann_boiler_party_mode_circuit_2
+              - sensor.viessmann_boiler_calculated_flow_setpoint_circuit_1
+              - sensor.viessmann_boiler_calculated_flow_setpoint_circuit_2
+              - sensor.viessmann_boiler_active_room_setpoint_circuit_1
+              - sensor.viessmann_boiler_active_room_setpoint_circuit_2
+              - sensor.viessmann_boiler_frost_protection_circuit_1
+              - sensor.viessmann_boiler_frost_protection_circuit_2
+              - sensor.viessmann_boiler_holiday_active_circuit_1
+              - sensor.viessmann_boiler_holiday_active_circuit_2
+      - type: grid
+        cards:
+          - type: entities
+            title: Счётчики и часы
+            entities:
+              - sensor.viessmann_boiler_burner_hours
+              - sensor.viessmann_boiler_burner_hours_service
+              - sensor.viessmann_boiler_burner_starts
+              - sensor.viessmann_boiler_boiler_clock
+              - sensor.viessmann_boiler_external_flow_setpoint
+  - title: Ошибки и журнал
+    path: errors
+    icon: "mdi:alert-circle-outline"
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: tile
+            entity: binary_sensor.viessmann_boiler_boiler_fault
+            name: Авария котла
+          - type: tile
+            entity: sensor.viessmann_boiler_active_fault
+            name: Текущая неисправность
+          - type: tile
+            entity: sensor.viessmann_boiler_common_fault_relay
+            name: Реле общей неисправности
+          - type: tile
+            entity: sensor.viessmann_boiler_errors_in_history
+            name: Ошибок в истории
+          - type: tile
+            entity: sensor.viessmann_boiler_last_error_in_history
+            name: Последняя ошибка
+        title: Текущее состояние
+      - type: grid
+        cards:
+          - type: entities
+            title: История ошибок топочного автомата (20 ячеек)
+            entities:
+              - sensor.viessmann_boiler_error_history_slot_1
+              - sensor.viessmann_boiler_error_history_slot_2
+              - sensor.viessmann_boiler_error_history_slot_3
+              - sensor.viessmann_boiler_error_history_slot_4
+              - sensor.viessmann_boiler_error_history_slot_5
+              - sensor.viessmann_boiler_error_history_slot_6
+              - sensor.viessmann_boiler_error_history_slot_7
+              - sensor.viessmann_boiler_error_history_slot_8
+              - sensor.viessmann_boiler_error_history_slot_9
+              - sensor.viessmann_boiler_error_history_slot_10
+              - sensor.viessmann_boiler_error_history_slot_11
+              - sensor.viessmann_boiler_error_history_slot_12
+              - sensor.viessmann_boiler_error_history_slot_13
+              - sensor.viessmann_boiler_error_history_slot_14
+              - sensor.viessmann_boiler_error_history_slot_15
+              - sensor.viessmann_boiler_error_history_slot_16
+              - sensor.viessmann_boiler_error_history_slot_17
+              - sensor.viessmann_boiler_error_history_slot_18
+              - sensor.viessmann_boiler_error_history_slot_19
+              - sensor.viessmann_boiler_error_history_slot_20
+        title: История ошибок
+      - type: grid
+        cards:
+          - type: "history-graph"
+            title: Температура котла и подачи за 7 дней
+            hours_to_show: 168
+            entities:
+              - entity: sensor.viessmann_boiler_boiler_temperature
+              - entity: sensor.viessmann_boiler_flow_temperature_circuit_1
+              - entity: sensor.viessmann_boiler_dhw_temperature
+          - type: logbook
+            title: Журнал событий за 24 часа
+            hours_to_show: 24
+            entities:
+              - sensor.viessmann_boiler_boiler_status
+              - binary_sensor.viessmann_boiler_boiler_fault
+              - sensor.viessmann_boiler_burner_flame
+              - sensor.viessmann_boiler_pump_circuit_1
+              - sensor.viessmann_boiler_pump_circuit_2
+              - select.viessmann_boiler_operating_mode_circuit_1
+              - select.viessmann_boiler_operating_mode_circuit_2
+        title: Журнал

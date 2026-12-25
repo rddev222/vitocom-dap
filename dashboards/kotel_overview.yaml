@@ -1,0 +1,86 @@
+title: Котёл — обзор
+views:
+  - title: Котёл
+    path: kotel
+    icon: "mdi:fire"
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: tile
+            entity: sensor.viessmann_boiler_boiler_status
+            name: Статус котла
+          - type: tile
+            entity: binary_sensor.viessmann_boiler_boiler_fault
+            name: Авария котла
+          - type: tile
+            entity: sensor.viessmann_boiler_last_error_in_history
+            name: Последняя ошибка
+          - type: tile
+            entity: sensor.viessmann_boiler_burner_flame
+            name: Пламя горелки
+          - type: tile
+            entity: sensor.viessmann_boiler_burner_modulation
+            name: Мощность горелки
+          - type: tile
+            entity: sensor.viessmann_boiler_boiler_temperature
+            name: Температура котла
+        title: Состояние и ошибки
+      - type: grid
+        cards:
+          - type: tile
+            entity: sensor.viessmann_boiler_flow_temperature_circuit_1
+            name: Подача — Контур 1
+          - type: tile
+            entity: sensor.viessmann_boiler_flow_temperature_circuit_2
+            name: Подача — Контур 2
+          - type: tile
+            entity: sensor.viessmann_boiler_room_temperature_circuit_2
+            name: Комната — Контур 2
+          - type: tile
+            entity: sensor.viessmann_boiler_outdoor_temperature
+            name: Улица
+          - type: tile
+            entity: sensor.viessmann_boiler_dhw_temperature
+            name: Горячая вода
+          - type: tile
+            entity: sensor.viessmann_boiler_flue_gas_temperature
+            name: Дымовые газы
+        title: Температуры по контурам
+      - type: grid
+        cards:
+          - type: tile
+            entity: select.viessmann_boiler_operating_mode_circuit_1
+            name: Режим — Контур 1
+          - type: tile
+            entity: number.viessmann_boiler_setpoint_temperature_circuit_1
+            name: Желаемая темп. — Контур 1
+          - type: tile
+            entity: number.viessmann_boiler_reduced_temperature_circuit_1
+            name: Экономная темп. — Контур 1
+          - type: tile
+            entity: select.viessmann_boiler_operating_mode_circuit_2
+            name: Режим — Контур 2
+          - type: tile
+            entity: number.viessmann_boiler_setpoint_temperature_circuit_2
+            name: Желаемая темп. — Контур 2
+          - type: tile
+            entity: number.viessmann_boiler_reduced_temperature_circuit_2
+            name: Экономная темп. — Контур 2
+          - type: tile
+            entity: number.viessmann_boiler_dhw_setpoint
+            name: Желаемая темп. ГВС
+        title: Управление
+      - type: grid
+        cards:
+          - type: "history-graph"
+            title: Температуры за 24 часа
+            hours_to_show: 24
+            entities:
+              - entity: sensor.viessmann_boiler_boiler_temperature
+              - entity: sensor.viessmann_boiler_flow_temperature_circuit_1
+              - entity: sensor.viessmann_boiler_flow_temperature_circuit_2
+              - entity: sensor.viessmann_boiler_dhw_temperature
+              - entity: sensor.viessmann_boiler_outdoor_temperature
+        title: График

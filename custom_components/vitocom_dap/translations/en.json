@@ -1,0 +1,326 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Viessmann boiler via Vitocom 100 LAN1",
+        "description": "Enter the address of the Vitocom module. The integration uses the local DAP page http://<host>/dap.php (doh=1) — no cloud, no login."
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the Vitocom module or the boiler does not answer.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This Vitocom module is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "boiler_temp": {
+        "name": "Boiler temperature"
+      },
+      "boiler_setpoint": {
+        "name": "Effective boiler setpoint"
+      },
+      "flow_temp_m1": {
+        "name": "Flow temperature — circuit 1"
+      },
+      "flow_temp_m2": {
+        "name": "Flow temperature — circuit 2"
+      },
+      "dhw_temp": {
+        "name": "DHW temperature"
+      },
+      "dhw_setpoint_actual": {
+        "name": "Effective DHW setpoint"
+      },
+      "outside_temp": {
+        "name": "Outdoor temperature"
+      },
+      "outside_temp_mix": {
+        "name": "Outdoor temperature (mixed)"
+      },
+      "exhaust_temp": {
+        "name": "Flue gas temperature"
+      },
+      "room_temp_m2": {
+        "name": "Room temperature — circuit 2"
+      },
+      "room_temp_m1": {
+        "name": "Room sensor — circuit 1 (not connected)"
+      },
+      "supply_temp": {
+        "name": "Common flow sensor (not connected)"
+      },
+      "storage_temp": {
+        "name": "Storage tank sensor 2 (not connected)"
+      },
+      "hydraulic_switch": {
+        "name": "Hydraulic separator (not connected)"
+      },
+      "flow_setpoint_m1": {
+        "name": "Flow setpoint — circuit 1"
+      },
+      "flow_setpoint_m2": {
+        "name": "Flow setpoint — circuit 2"
+      },
+      "burner_flame": {
+        "name": "Burner flame"
+      },
+      "burner_modulation": {
+        "name": "Burner modulation"
+      },
+      "burner_lock": {
+        "name": "Burner lockout"
+      },
+      "burner_flame_gwg": {
+        "name": "Burner state block"
+      },
+      "internal_pump_pct": {
+        "name": "Internal boiler pump"
+      },
+      "pump_state_m1": {
+        "name": "Pump — circuit 1"
+      },
+      "pump_state_m2": {
+        "name": "Pump — circuit 2"
+      },
+      "dhw_status": {
+        "name": "DHW charging status"
+      },
+      "dhw_charge_pump": {
+        "name": "DHW charging pump"
+      },
+      "circulation_pump": {
+        "name": "DHW circulation pump"
+      },
+      "valve_state": {
+        "name": "Three-way valve"
+      },
+      "active_fault_code": {
+        "name": "Active fault"
+      },
+      "relay_fault": {
+        "name": "Common fault relay"
+      },
+      "boiler_status": {
+        "name": "Boiler status"
+      },
+      "mode_m1": {
+        "name": "Current mode — circuit 1"
+      },
+      "vt_setpoint_m1": {
+        "name": "Calculated flow setpoint — circuit 1"
+      },
+      "ww_release_m1": {
+        "name": "DHW release — circuit 1"
+      },
+      "pump_cmd_m1": {
+        "name": "Pump command — circuit 1"
+      },
+      "room_setpoint_act_m1": {
+        "name": "Active room setpoint — circuit 1"
+      },
+      "frost_m1": {
+        "name": "Frost protection — circuit 1"
+      },
+      "mode_m2": {
+        "name": "Current mode — circuit 2"
+      },
+      "vt_setpoint_m2": {
+        "name": "Calculated flow setpoint — circuit 2"
+      },
+      "ww_release_m2": {
+        "name": "DHW release — circuit 2"
+      },
+      "pump_cmd_m2": {
+        "name": "Pump command — circuit 2"
+      },
+      "room_setpoint_act_m2": {
+        "name": "Active room setpoint — circuit 2"
+      },
+      "frost_m2": {
+        "name": "Frost protection — circuit 2"
+      },
+      "holiday_active_m1": {
+        "name": "Holiday active — circuit 1"
+      },
+      "holiday_active_m2": {
+        "name": "Holiday active — circuit 2"
+      },
+      "burner_hours": {
+        "name": "Burner hours"
+      },
+      "burner_starts": {
+        "name": "Burner starts"
+      },
+      "burner_hours_service": {
+        "name": "Burner hours (service)"
+      },
+      "internal_pump_rpm": {
+        "name": "Internal pump speed"
+      },
+      "ext_flow_setpoint": {
+        "name": "External flow setpoint"
+      },
+      "boiler_clock": {
+        "name": "Boiler clock"
+      },
+      "error_history_1": {
+        "name": "Error history slot 1"
+      },
+      "error_history_2": {
+        "name": "Error history slot 2"
+      },
+      "error_history_3": {
+        "name": "Error history slot 3"
+      },
+      "error_history_4": {
+        "name": "Error history slot 4"
+      },
+      "error_history_5": {
+        "name": "Error history slot 5"
+      },
+      "error_history_6": {
+        "name": "Error history slot 6"
+      },
+      "error_history_7": {
+        "name": "Error history slot 7"
+      },
+      "error_history_8": {
+        "name": "Error history slot 8"
+      },
+      "error_history_9": {
+        "name": "Error history slot 9"
+      },
+      "error_history_10": {
+        "name": "Error history slot 10"
+      },
+      "error_history_11": {
+        "name": "Error history slot 11"
+      },
+      "error_history_12": {
+        "name": "Error history slot 12"
+      },
+      "error_history_13": {
+        "name": "Error history slot 13"
+      },
+      "error_history_14": {
+        "name": "Error history slot 14"
+      },
+      "error_history_15": {
+        "name": "Error history slot 15"
+      },
+      "error_history_16": {
+        "name": "Error history slot 16"
+      },
+      "error_history_17": {
+        "name": "Error history slot 17"
+      },
+      "error_history_18": {
+        "name": "Error history slot 18"
+      },
+      "error_history_19": {
+        "name": "Error history slot 19"
+      },
+      "error_history_20": {
+        "name": "Error history slot 20"
+      },
+      "error_count": {
+        "name": "Errors in history"
+      },
+      "error_last": {
+        "name": "Last error in history"
+      }
+    },
+    "binary_sensor": {
+      "boiler_fault": {
+        "name": "Boiler fault"
+      }
+    },
+    "select": {
+      "betriebsart_m1": {
+        "name": "Operating mode — circuit 1"
+      },
+      "betriebsart_m2": {
+        "name": "Operating mode — circuit 2"
+      },
+      "spar_m1": {
+        "name": "Economy mode — circuit 1"
+      },
+      "spar_m2": {
+        "name": "Economy mode — circuit 2"
+      },
+      "party_m1": {
+        "name": "Party mode — circuit 1"
+      },
+      "party_m2": {
+        "name": "Party mode — circuit 2"
+      }
+    },
+    "number": {
+      "room_setpoint_m1": {
+        "name": "Setpoint temperature — circuit 1"
+      },
+      "room_setpoint_m2": {
+        "name": "Setpoint temperature — circuit 2"
+      },
+      "room_setpoint_red_m1": {
+        "name": "Reduced temperature — circuit 1"
+      },
+      "room_setpoint_red_m2": {
+        "name": "Reduced temperature — circuit 2"
+      },
+      "party_setpoint_m1": {
+        "name": "Party temperature — circuit 1"
+      },
+      "party_setpoint_m2": {
+        "name": "Party temperature — circuit 2"
+      },
+      "dhw_setpoint": {
+        "name": "DHW setpoint"
+      },
+      "max_boiler_temp": {
+        "name": "Max boiler temperature"
+      },
+      "heating_curve_slope_m1": {
+        "name": "Heating curve slope — circuit 1"
+      },
+      "heating_curve_slope_m2": {
+        "name": "Heating curve slope — circuit 2"
+      },
+      "heating_curve_level_m1": {
+        "name": "Heating curve shift — circuit 1"
+      },
+      "heating_curve_level_m2": {
+        "name": "Heating curve shift — circuit 2"
+      }
+    },
+    "date": {
+      "holiday_begin_m1": {
+        "name": "Holiday start — circuit 1"
+      },
+      "holiday_end_m1": {
+        "name": "Holiday end — circuit 1"
+      },
+      "holiday_begin_m2": {
+        "name": "Holiday start — circuit 2"
+      },
+      "holiday_end_m2": {
+        "name": "Holiday end — circuit 2"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling options",
+        "data": {
+          "scan_interval": "Poll interval, s",
+          "slow_factor": "Slow points every N cycles",
+          "batch": "Data points per request"
+        }
+      }
+    }
+  }
+}

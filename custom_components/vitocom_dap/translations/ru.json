@@ -1,0 +1,326 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Котёл Viessmann через Vitocom 100 LAN1",
+        "description": "Укажите адрес модуля Vitocom. Интеграция использует локальную страницу http://<host>/dap.php (doh=1) — без облака и без логина."
+      }
+    },
+    "error": {
+      "cannot_connect": "Модуль Vitocom недоступен или котёл не отвечает.",
+      "unknown": "Неожиданная ошибка."
+    },
+    "abort": {
+      "already_configured": "Этот модуль Vitocom уже настроен."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "boiler_temp": {
+        "name": "Температура котла"
+      },
+      "boiler_setpoint": {
+        "name": "Заданная температура котла"
+      },
+      "flow_temp_m1": {
+        "name": "Подача — Контур 1"
+      },
+      "flow_temp_m2": {
+        "name": "Подача — Контур 2"
+      },
+      "dhw_temp": {
+        "name": "Температура ГВС"
+      },
+      "dhw_setpoint_actual": {
+        "name": "Текущая цель ГВС"
+      },
+      "outside_temp": {
+        "name": "Температура на улице"
+      },
+      "outside_temp_mix": {
+        "name": "Усреднённая температура на улице"
+      },
+      "exhaust_temp": {
+        "name": "Температура дымовых газов"
+      },
+      "room_temp_m2": {
+        "name": "Температура в помещении — Контур 2"
+      },
+      "room_temp_m1": {
+        "name": "Датчик помещения — Контур 1 (не подкл.)"
+      },
+      "supply_temp": {
+        "name": "Общая подача VTS (не подкл.)"
+      },
+      "storage_temp": {
+        "name": "Датчик бойлера 2 (не подкл.)"
+      },
+      "hydraulic_switch": {
+        "name": "Гидрострелка (не подкл.)"
+      },
+      "flow_setpoint_m1": {
+        "name": "Цель подачи — Контур 1"
+      },
+      "flow_setpoint_m2": {
+        "name": "Цель подачи — Контур 2"
+      },
+      "burner_flame": {
+        "name": "Пламя горелки"
+      },
+      "burner_modulation": {
+        "name": "Мощность горелки"
+      },
+      "burner_lock": {
+        "name": "Блокировка горелки"
+      },
+      "burner_flame_gwg": {
+        "name": "Горелка (блок состояния)"
+      },
+      "internal_pump_pct": {
+        "name": "Внутренний насос котла"
+      },
+      "pump_state_m1": {
+        "name": "Насос — Контур 1"
+      },
+      "pump_state_m2": {
+        "name": "Насос — Контур 2"
+      },
+      "dhw_status": {
+        "name": "Статус нагрева ГВС"
+      },
+      "dhw_charge_pump": {
+        "name": "Насос загрузки бойлера"
+      },
+      "circulation_pump": {
+        "name": "Насос рециркуляции ГВС"
+      },
+      "valve_state": {
+        "name": "Трёхходовой клапан"
+      },
+      "active_fault_code": {
+        "name": "Текущая неисправность"
+      },
+      "relay_fault": {
+        "name": "Реле общей неисправности"
+      },
+      "boiler_status": {
+        "name": "Статус котла"
+      },
+      "mode_m1": {
+        "name": "Текущий режим — Контур 1"
+      },
+      "vt_setpoint_m1": {
+        "name": "Расчётная подача — Контур 1"
+      },
+      "ww_release_m1": {
+        "name": "Разрешение ГВС — Контур 1"
+      },
+      "pump_cmd_m1": {
+        "name": "Команда насосу — Контур 1"
+      },
+      "room_setpoint_act_m1": {
+        "name": "Актуальная цель комнаты — Контур 1"
+      },
+      "frost_m1": {
+        "name": "Защита от замерзания — Контур 1"
+      },
+      "mode_m2": {
+        "name": "Текущий режим — Контур 2"
+      },
+      "vt_setpoint_m2": {
+        "name": "Расчётная подача — Контур 2"
+      },
+      "ww_release_m2": {
+        "name": "Разрешение ГВС — Контур 2"
+      },
+      "pump_cmd_m2": {
+        "name": "Команда насосу — Контур 2"
+      },
+      "room_setpoint_act_m2": {
+        "name": "Актуальная цель комнаты — Контур 2"
+      },
+      "frost_m2": {
+        "name": "Защита от замерзания — Контур 2"
+      },
+      "holiday_active_m1": {
+        "name": "Отпуск активен — Контур 1"
+      },
+      "holiday_active_m2": {
+        "name": "Отпуск активен — Контур 2"
+      },
+      "burner_hours": {
+        "name": "Моточасы горелки"
+      },
+      "burner_starts": {
+        "name": "Количество пусков горелки"
+      },
+      "burner_hours_service": {
+        "name": "Моточасы горелки (сервис)"
+      },
+      "internal_pump_rpm": {
+        "name": "Обороты внутреннего насоса"
+      },
+      "ext_flow_setpoint": {
+        "name": "Внешняя уставка подачи"
+      },
+      "boiler_clock": {
+        "name": "Часы котла"
+      },
+      "error_history_1": {
+        "name": "История ошибок · запись 1"
+      },
+      "error_history_2": {
+        "name": "История ошибок · запись 2"
+      },
+      "error_history_3": {
+        "name": "История ошибок · запись 3"
+      },
+      "error_history_4": {
+        "name": "История ошибок · запись 4"
+      },
+      "error_history_5": {
+        "name": "История ошибок · запись 5"
+      },
+      "error_history_6": {
+        "name": "История ошибок · запись 6"
+      },
+      "error_history_7": {
+        "name": "История ошибок · запись 7"
+      },
+      "error_history_8": {
+        "name": "История ошибок · запись 8"
+      },
+      "error_history_9": {
+        "name": "История ошибок · запись 9"
+      },
+      "error_history_10": {
+        "name": "История ошибок · запись 10"
+      },
+      "error_history_11": {
+        "name": "История ошибок · запись 11"
+      },
+      "error_history_12": {
+        "name": "История ошибок · запись 12"
+      },
+      "error_history_13": {
+        "name": "История ошибок · запись 13"
+      },
+      "error_history_14": {
+        "name": "История ошибок · запись 14"
+      },
+      "error_history_15": {
+        "name": "История ошибок · запись 15"
+      },
+      "error_history_16": {
+        "name": "История ошибок · запись 16"
+      },
+      "error_history_17": {
+        "name": "История ошибок · запись 17"
+      },
+      "error_history_18": {
+        "name": "История ошибок · запись 18"
+      },
+      "error_history_19": {
+        "name": "История ошибок · запись 19"
+      },
+      "error_history_20": {
+        "name": "История ошибок · запись 20"
+      },
+      "error_count": {
+        "name": "Ошибок в истории"
+      },
+      "error_last": {
+        "name": "Последняя ошибка в истории"
+      }
+    },
+    "binary_sensor": {
+      "boiler_fault": {
+        "name": "Авария котла"
+      }
+    },
+    "select": {
+      "betriebsart_m1": {
+        "name": "Режим работы — Контур 1"
+      },
+      "betriebsart_m2": {
+        "name": "Режим работы — Контур 2"
+      },
+      "spar_m1": {
+        "name": "Экономный режим — Контур 1"
+      },
+      "spar_m2": {
+        "name": "Экономный режим — Контур 2"
+      },
+      "party_m1": {
+        "name": "Режим вечеринки — Контур 1"
+      },
+      "party_m2": {
+        "name": "Режим вечеринки — Контур 2"
+      }
+    },
+    "number": {
+      "room_setpoint_m1": {
+        "name": "Желаемая темп. — Контур 1"
+      },
+      "room_setpoint_m2": {
+        "name": "Желаемая темп. — Контур 2"
+      },
+      "room_setpoint_red_m1": {
+        "name": "Экономная темп. — Контур 1"
+      },
+      "room_setpoint_red_m2": {
+        "name": "Экономная темп. — Контур 2"
+      },
+      "party_setpoint_m1": {
+        "name": "Темп. вечеринки — Контур 1"
+      },
+      "party_setpoint_m2": {
+        "name": "Темп. вечеринки — Контур 2"
+      },
+      "dhw_setpoint": {
+        "name": "Желаемая темп. ГВС"
+      },
+      "max_boiler_temp": {
+        "name": "Макс. температура котла"
+      },
+      "heating_curve_slope_m1": {
+        "name": "Наклон кривой — Контур 1"
+      },
+      "heating_curve_slope_m2": {
+        "name": "Наклон кривой — Контур 2"
+      },
+      "heating_curve_level_m1": {
+        "name": "Смещение кривой — Контур 1"
+      },
+      "heating_curve_level_m2": {
+        "name": "Смещение кривой — Контур 2"
+      }
+    },
+    "date": {
+      "holiday_begin_m1": {
+        "name": "Начало отпуска — Контур 1"
+      },
+      "holiday_end_m1": {
+        "name": "Конец отпуска — Контур 1"
+      },
+      "holiday_begin_m2": {
+        "name": "Начало отпуска — Контур 2"
+      },
+      "holiday_end_m2": {
+        "name": "Конец отпуска — Контур 2"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Настройки опроса",
+        "data": {
+          "scan_interval": "Интервал опроса, с",
+          "slow_factor": "Медленные точки раз в N циклов",
+          "batch": "Точек в одном запросе"
+        }
+      }
+    }
+  }
+}
