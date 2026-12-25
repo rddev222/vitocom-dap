@@ -12,3 +12,4 @@ First public release.
 - Fake Vitocom module for tests (`tools/fake_vitocom.py`).
 - Documentation: README (ru/en), protocol description (`docs/PROTOCOL.md`), entity table (`docs/ENTITIES.md`), example dashboards (`dashboards/`), compatibility notes and disclaimers (`NOTICE.md`).
 - Verified on a live Vitocrossal 300 CU3A (VScotHO1, LON `0x20CB`) with Vitocom 100 LAN1, Home Assistant 2026.12.3 and 2025.1.4.
+- Expanded README (ru/en): compatibility matrix, quick `curl` check, search keywords, entity tables, automation examples.
